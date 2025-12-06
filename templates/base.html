@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Bakery Recipes{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <h1 class="logo">🧁 Bakery Recipes</h1>
+                <nav>
+                    <a href="{{ url_for('index') }}">Home</a>
+                    <a href="{{ url_for('menu') }}">Product Menu</a>
+                    {% if user %}
+                        <a href="{{ url_for('profile') }}">Profile</a>
+                        <span class="user-greeting">Welcome, {{ user.name or user.email }}</span>
+                        <a href="{{ url_for('logout') }}" class="btn-logout">Logout</a>
+                    {% else %}
+                        <a href="{{ url_for('login') }}" class="btn-primary">Login</a>
+                        <a href="{{ url_for('signup') }}" class="btn-secondary">Sign Up</a>
+                    {% endif %}
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="container">
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Bakery Recipes. Made with ❤️ and flour.</p>
+        </div>
+    </footer>
+</body>
+</html>

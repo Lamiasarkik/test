@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Product Menu - Bakery Recipes{% endblock %}
+
+{% block content %}
+<div class="container">
+    <section class="menu-section">
+        <h2>Product Menu</h2>
+        <p class="subtitle">Our featured selection of 6 delicious treats</p>
+        
+        <div class="menu-grid">
+            {% for item in items %}
+            <div class="menu-card">
+                <div class="menu-card-image">
+                    <img src="{{ item.image_url }}" alt="{{ item.name }}">
+                    <span class="menu-badge badge-{{ item.category }}">{{ item.category|title }}</span>
+                </div>
+                <div class="menu-card-content">
+                    <h3>{{ item.name }}</h3>
+                    <p>{{ item.description }}</p>
+                    <div class="menu-meta">
+                        <div class="meta-item">
+                            <span class="meta-label">Prep</span>
+                            <span class="meta-value">{{ item.prep_time }} min</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Cook</span>
+                            <span class="meta-value">{{ item.cook_time }} min</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Serves</span>
+                            <span class="meta-value">{{ item.servings }}</span>
+                        </div>
+                    </div>
+                    <a href="{{ url_for('recipe_detail', rid=item.id) }}" class="btn-primary btn-block">View Recipe</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+</div>
+{% endblock %}

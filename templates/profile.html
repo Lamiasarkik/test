@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}Profile - Bakery Recipes{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="profile-container">
+        <div class="profile-header">
+            <div class="profile-avatar">{{ user.name[0]|upper if user.name else user.email[0]|upper }}</div>
+            <div class="profile-info">
+                <h2>{{ user.name or 'User' }}</h2>
+                <p>{{ user.email }}</p>
+                <p class="profile-meta">Member since {{ user.created_at.strftime('%B %Y') }}</p>
+            </div>
+        </div>
+
+        <section class="favorites-section">
+            <h3>My Favorite Recipes</h3>
+            {% if favorites %}
+            <div class="grid">
+                {% for recipe in favorites %}
+                <div class="card">
+                    <img src="{{ recipe.image_url }}" alt="{{ recipe.name }}">
+                    <div class="card-content">
+                        <span class="badge badge-{{ recipe.category }}">{{ recipe.category|title }}</span>
+                        <h3>{{ recipe.name }}</h3>
+                        <p>{{ recipe.description }}</p>
+                        <div class="card-meta">
+                            <span>⏱️ {{ recipe.prep_time + recipe.cook_time }} min</span>
+                            <span>🍽️ {{ recipe.servings }} servings</span>
+                        </div>
+                        <a href="{{ url_for('recipe_detail', rid=recipe.id) }}" class="btn-primary">View Recipe</a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="empty-state">
+                <p>You haven't saved any favorite recipes yet.</p>
+                <a href="{{ url_for('menu') }}" class="btn-primary">Browse Recipes</a>
+            </div>
+            {% endif %}
+        </section>
+    </div>
+</div>
+{% endblock %}
